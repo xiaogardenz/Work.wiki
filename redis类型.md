@@ -12,7 +12,7 @@ Redis支持主从同步。数据可以从主服务器向任意数量的从服务
   2、2、并发： 如下图所示，在大并发的情况下，所有的请求直接访问数据库，数据库会出现连接异常。这个时候，就需要使用redis做一个缓冲操作，让请求先访问到redis，而不是直接访问数据库。 
    ![](https://github.com/xiaogardenz/Work/blob/master/imgs/redis_1.jpg)
 ## 三、数据类型（php操作）：
-   1、string类型:string为最简单类型，一个key对应一个value
+   ### 1、string类型:string为最简单类型，一个key对应一个value
 例：
   ``` 
   $redis = new Redis();
@@ -77,7 +77,7 @@ $ret = $redis->append('mystr', 'haha');
 
 $redis->get('val1');
   ``` 
- 2、list类型：list是一个链表结构，主要功能是push、pop以及获取一个范围的所有值等。
+ ### 2、list类型：list是一个链表结构，主要功能是push、pop以及获取一个范围的所有值等。
 例：
   ``` 
 //从list头部插入一个值。
@@ -143,7 +143,7 @@ $ret = $redis->lrem('city', 'guangzhou', -2);
 //对一个列表进行修剪，只保留指定区间的元素，其他元素都删除。成功返回true。
 $ret = $redis->ltrim('city', 1, 4);
 ``` 
-  3、set类型：set是集合，对集合操作有添加删除元素，有对多个集合求交并差等操作。
+ ###  3、set类型：set是集合，对集合操作有添加删除元素，有对多个集合求交并差等操作。
 
 应用场景：在微博应用中，可以将一个用户关注的所有人放在一个集合里，将所有粉丝放在一个集合里，因为redis为集合提供了求交集、并集、差集等操作，就可以方便的实现如共同关注、共同喜好等功能。
 例：
@@ -202,3 +202,105 @@ $ret = $redis->sUnion('myset', 'myset2', 'myset3');
 //参数：第一个参数为目标集合，存储并集。
 $ret = $redis->sUnionStore('myset4', 'myset', 'myset2', 'myset3');
  ``` 
+###  4、sorted set类型：有序集合，比set多了一个权重参数score，使得集合元素能够按score进行有序排列。
+
+应用：存储一个班级同学的成绩，其集合value可以是同学的学号，而score可以是其考试的得分，这样在数据插入集合的时候就进行了排序。
+
+例：
+```
+//将一个或多个成员元素及其分数值加入到有序集当中。如果某个成员已经是有序集的成员，则更新这个成员的分数值，并通过重新插入这个成员元素，来保证该成员在正确的位置上。分数值可以是整数值或双精度浮点数。
+$ret = $redis->zAdd('scores', 98, 'English', 90, 'physics');
+
+//返回有序集中指定区间内的成员。成员按分数值递增排序，分数值相同的则按字典序来排序。
+//参数：第四个参数表示是否返回各个元素的分数值，默认为false。
+$ret = $redis->zRange('scores', 0, -1, true);//查看Zset所有成员以及它们各自的分数值
+
+//返回有序集中指定区间内的成员。成员按分数值递减排序，分数值相同的则按字典序的逆序来排序。
+$ret = $redis->zReverseRange('scores', 0, -1, true);
+
+//返回有序集中指定分数区间的成员列表，按分数值递增排序，分数值相同的则按字典序来排序。默认使用闭区间。
+$ret = $redis->zRangeByScore('scores', 90, 100, ['withscores'=>true]);
+
+//返回有序集中指定分数区间的成员列表，按分数值递减排序，分数值相同的则按字典序的逆序来排序。注意，区间表示的时候大值在前，小值在后，默认使用闭区间。
+$ret = $redis->zRevRangeByScore('scores', 100, 90, ['withscores'=>true]);
+
+//迭代有序集合中的元素。
+//返回值：[元素名=>分数值,,..]
+$ret = $redis->zscan('scores', $it, '', 10);
+
+//返回指定有序集的元素数量。
+$ret = $redis->zCard('scores');
+
+//返回有序集中指定分数区间的成员数量。
+$ret = $redis->zCount('scores', 90, 100);
+
+//返回有序集中指定成员的分数值。若成员不存在则返回false。
+$ret = $redis->zScore('scores', 'math');
+
+//返回有序集中指定成员的排名，按分数值递增排序。分数值最小者排名为0。
+$ret = $redis->zRank('scores', 'chemistry');
+
+//返回有序集中指定成员的排名，按分数值递减排序。分数值最大者排名为0。
+$ret = $redis->zRevRank('scores', 'chemistry');
+
+//移除有序集中的一个或多个成员，忽略不存在的成员。返回删除的元素个数。
+$ret = $redis->zRem('scores', 'chemistry', 'English');
+
+//移除有序集中指定排名区间的所有成员。
+$ret = $redis->zRemRangeByRank('scores', 0, 2);
+
+//移除有序集中指定分数值区间的所有成员。
+$ret = $redis->zRemRangeByScore('scores', 80, 90);
+
+//对有序集中指定成员的分数值增加指定增量值。若为负数则做减法，若有序集不存在则先创建，若有序集中没有对应成员则先添加，最后再操作。
+$ret = $redis->zIncrBy('scores', 2, 'Chinese');
+
+//计算给定一个或多个有序集的交集，并将其存储到一个目的有序集中。结果集中某个成员的分数值是所有给定集下该成员分数值之和。
+$ret = $redis->zinterstore('zset3', 'zset2', 'zset1');
+
+//计算给定一个或多个有序集的并集，并将其存储到一个目的有序集中。结果集中某个成员的分数值是所有给定集下该成员分数值之和。
+$ret = $redis->zunionstore('zset3', 'zset2', 'zset1'); 
+``` 
+###  5、hash类型:把一些结构化的信息打包成hashmap，在客户端序列化后存储为一个字符串的值（一般为json格式），比如用户姓名、年龄、性别等
+
+例：
+```
+//为hash表中的字段赋值。成功返回1，失败返回0。若hash表不存在会先创建表再赋值，若字段已存在会覆盖旧值。
+$ret = $redis->hSet('user', 'realname', 'jetwu');
+
+//获取hash表中指定字段的值。若hash表不存在则返回false。
+$ret = $redis->hGet('user', 'realname');
+
+//查看hash表的某个字段是否存在，存在返回true，否则返回false。
+$ret = $redis->hExists('user', 'realname');
+
+//删除hash表的一个字段，不支持删除多个字段。成功返回1，否则返回0。
+$ret = $redis->hDel('user', 'realname');
+
+//同时设置某个hash表的多个字段值。成功返回true。
+$ret = $redis->hMset('user', ['name' => 'jet', 'age' => 18]);
+
+//同时获取某个hash表的多个字段值。其中不存在的字段值为false。
+$ret = $redis->hMget('user', ['name', 'age']);
+
+//获取某个hash表所有的字段和值。
+$ret = $redis->hGetAll('user');
+
+//获取某个hash表所有字段名。hash表不存在时返回空数组，key不为hash表时返回false。
+$ret = $redis->hKeys('user');
+
+//获取某个hash表所有字段值。
+$ret = $redis->hVals('user');
+
+//为hash表中不存在的字段赋值。若hash表不存在则先创建，若字段已存在则不做任何操作。设置成功返回true，否则返回false。
+$ret = $redis->hSetNx('user', 'realname', 'jetwu');
+
+//获取某个hash表的字段数量。若hash表不存在返回0，若key不为hash表则返回false。
+$ret = $redis->hLen('user');
+
+//为hash表中的指定字段加上指定增量值，若增量值为负数则相当于减法操作。若hash表不存在则先创建，若字段不存在则先初始化值为0再进行操作，若字段值为字符串则返回false。设置成功返回字段新值。
+$ret = $redis->hIncrBy('user', 'age', 10);
+
+//为hash表中的指定字段加上指定浮点数增量值。
+$ret = $redis->hIncrBy('user', 'age', 1.5);
+```
