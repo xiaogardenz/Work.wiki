@@ -1,4 +1,4 @@
-![crontab相关说明](https://github.com/xiaogardenz/Work/blob/master/imgs/crontab.png)
+![crontab相关说明](https://github.com/xiaogardenz/Work/blob/master/imgs/crontab.png)<br/>
 添加任务命令：crontab -e <br/>
 重载命令： cen6: service crond restart             cen7: systemctl restart crond<br/>
 
