@@ -14,7 +14,8 @@ Redis支持主从同步。数据可以从主服务器向任意数量的从服务
 ## 三、数据类型（php操作）：
    1、string类型:string为最简单类型，一个key对应一个value
 例：
-   `$redis = new Redis();
+  ``` 
+  $redis = new Redis();
 
 //连接参数：ip、端口、连接超时时间，连接成功返回true，否则返回false
 $redis->connect('127.0.0.1', 6379, 30);
@@ -74,4 +75,5 @@ $ret = $redis->decrBy('age', 10);
 //为指定key追加值到原值末尾，若key不存在则相对于set()函数。
 $ret = $redis->append('mystr', 'haha');
 
-$redis->get('val1');`
+$redis->get('val1');
+  ``` 
