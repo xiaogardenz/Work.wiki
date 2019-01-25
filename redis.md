@@ -20,9 +20,9 @@ Redis支持主从同步。数据可以从主服务器向任意数量的从服务
 
 1、string类型:string为最简单类型，一个key对应一个value
 例：
+`$redis = new Redis();`
 
-`
-$redis = new Redis();
+
 
 //连接参数：ip、端口、连接超时时间，连接成功返回true，否则返回false
 $redis->connect('127.0.0.1', 6379, 30);
@@ -83,7 +83,7 @@ $ret = $redis->decrBy('age', 10);
 $ret = $redis->append('mystr', 'haha');
 
 $redis->get('val1');
-`
+
 
 
 
