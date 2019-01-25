@@ -1,7 +1,7 @@
 # Postman 基本使用
 ![](https://github.com/xiaogardenz/Work/blob/master/imgs/postman_1.png)
 # 工具栏
-New: 新建，可以新建Request请求，Collection请求集，环境等等
+New: 新建，可以新建Request请求，Collection请求集，环境等等<br/>
 Import: 导入，可以导入别人导出的请求集
 Runner: 运行一个请求集（批量执行）
 Invite: 邀请（需要注册，邀请进行协作）
