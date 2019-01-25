@@ -11,3 +11,67 @@ Redis支持主从同步。数据可以从主服务器向任意数量的从服务
    ![](https://github.com/xiaogardenz/Work/blob/master/imgs/redis_1.jpg)
   2、2、并发： 如下图所示，在大并发的情况下，所有的请求直接访问数据库，数据库会出现连接异常。这个时候，就需要使用redis做一个缓冲操作，让请求先访问到redis，而不是直接访问数据库。 
    ![](https://github.com/xiaogardenz/Work/blob/master/imgs/redis_1.jpg)
+## 三、数据类型（php操作）：
+   1、string类型:string为最简单类型，一个key对应一个value
+例：
+   `$redis = new Redis();
+
+//连接参数：ip、端口、连接超时时间，连接成功返回true，否则返回false
+$redis->connect('127.0.0.1', 6379, 30);
+
+//设置键值：成功返回true，否则返回false
+$redis->set('mystr', 'Welcome!');
+
+//获取键值：成功返回String类型键值，若key不存在或不是String类型则返回false
+$ret = $redis->get('mystr');
+
+//从某个key所存储的字符串的指定偏移量开始，替换为另一指定字符串，成功返回替换后新字符串的长度。
+$ret = $redis->setRange('mystr', 7, ' to Beijing!');//从0开始算
+
+//获取存储在指定key中字符串的子字符串。
+$ret = $redis->getRange('mystr', 0, 6);
+
+//设置新值，返回旧值：若key不存在则设置值，返回false
+$ret = $redis->getSet('mystr', 'hi man');
+
+//一次设置多个键值对：成功返回true。
+$ret = $redis->mset(['name' => 'jet', 'age' => 18]);
+
+//一次获取多个key的值：返回一个键值对数组，其中不存在的key值为false。
+$ret = $redis->mget(['name', 'age']);
+
+//设置指定key的值及其过期时间，单位：秒。
+//参数：键名，过期时间，键值。成功返回true。
+$ret = $redis->setex('name', 10, 'jetwu');
+
+//以毫秒为单位设置指定key的值和过期时间。成功返回true。
+$ret = $redis->psetex('name', 10, 'jetwu');
+
+//key的值不存在时，才为其设置值。key不存在且设置成功返回true，否则返回false。
+$ret = $redis->setnx('name', 'boby');
+
+//setnx命令的批量操作。只有在给定所有key都不存在的时候才能设置成功，只要其中一个key存在，所有key都无法设置成功。
+$ret = $redis->msetnx(['country' => 'China', 'city' => 'Shenzhen']);
+
+//获取指定key存储的字符串的长度，key不存在返回0，不为字符串返回false。
+$ret = $redis->strlen('name');
+
+//将指定key存储的数字值增加1。若key不存在会先初始化为0再增加1，若key存储的不是整数值则返回false。成功返回key新值。
+$ret = $redis->incr('age');
+
+//给指定key存储的数字值增加指定增量值。
+$ret = $redis->incrBy('age', 10);
+
+//给指定key存储的数字值增加指定浮点数增量。
+$ret = $redis->incrByFloat('age', 1.5);
+
+//将指定key存储的数字值减一。
+$ret = $redis->decr('age');
+
+//将指定key存储的数字值减去指定减量值。
+$ret = $redis->decrBy('age', 10);
+
+//为指定key追加值到原值末尾，若key不存在则相对于set()函数。
+$ret = $redis->append('mystr', 'haha');
+
+$redis->get('val1');`
