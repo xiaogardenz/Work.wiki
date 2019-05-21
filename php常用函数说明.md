@@ -1,5 +1,8 @@
 **func_get_args()**
 说明：返回一个包含函数参数列表的数组
+
+***
+
 `
 function test_get_args()
 {
