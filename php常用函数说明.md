@@ -3,12 +3,10 @@
 
 ***
 
-`
-function test_get_args()
+`function test_get_args()
 {
     $args = func_get_args();
     print_r($args);
     array('0'=> 1, '1' => 2);//返回的结果
 }
-test_get_args(1,2);
-`
+test_get_args(1,2);`
