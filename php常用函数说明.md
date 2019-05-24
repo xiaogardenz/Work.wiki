@@ -10,3 +10,17 @@ function test_get_args()
 }
 test_get_args(1,2);
 ```
+
+***
+extension_loaded — 检查一个扩展是否已经加载
+```
+if (!extension_loaded('gd')) {
+
+    if (!dl('gd.so')) {
+
+        exit;
+
+    }
+
+}
+```
