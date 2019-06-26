@@ -1,5 +1,5 @@
 ### composer require phpoffice/phpspreadsheet
-### 下载前如果满的话，可以切换国外的镜像，在composer.json添加
+### 下载前如果慢的话，可以切换国外的镜像，在composer.json添加
 ```
 "repositories": {
         "packagist": {
