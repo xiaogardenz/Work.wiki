@@ -12,6 +12,32 @@ protected $table = "product";
 ```
 const CREATED_AT = 'create_time';
 const UPDATED_AT = 'update_time';
+public function getCreateTimeAttribute() {
+
+		return $this->getTimeType( 'create_time' );
+	}
+
+	public function getUpdateTimeAttribute() {
+		return $this->getTimeType( 'update_time' );
+	}
+
+	public function setCreateTimeAttribute( $value ) {
+		$this->attributes['create_time'] = strtotime( $value );
+	}
+
+	public function setUpdateTimeAttribute( $value ) {
+		$this->attributes['update_time'] = strtotime( $value );
+	}
+
+	protected function getTimeType( string $time_type ) {
+		if ( $this->attributes[ $time_type ] ) {
+			$time_info = date( 'Y-m-d H:i:s', $this->attributes[ $time_type ] );
+		} else {
+			$time_info = '--';
+		}
+
+		return $time_info;
+	}
 ```
 ##富文本编辑器
 ```
