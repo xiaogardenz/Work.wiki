@@ -13,3 +13,11 @@ protected $table = "product";
 const CREATED_AT = 'create_time';
 const UPDATED_AT = 'update_time';
 ```
+##富文本编辑器
+```
+1: git clone https://github.com/laravel/laravel.git (安装laravel)
+2: composer require yxx/kindeditor (安装富文本编辑器拓展)
+3: 如果没有安装laravel-admin,参考一下网址操作 -laravel-admin
+4: 运行 php artisan vendor:publish --provider="Yxx\Kindeditor\EditorProvider"
+5: php artisan storage:link 建立软连接
+```
