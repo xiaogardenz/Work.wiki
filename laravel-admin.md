@@ -2,7 +2,10 @@
 ```
 php artisan make:model Brand -m　　//创建模型并生成迁移文件
 php artisan migrate　　//运行迁移
+//win
 php artisan admin:make BrandController --model=App\Brand　　//创建关联Brand模型的控制器
+//linux
+php artisan admin:make BrandController --model=App\\Brand　　//创建关联Brand模型的控制器
 ```
 ## 模型自定义表
 ```
