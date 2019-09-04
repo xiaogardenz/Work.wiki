@@ -50,3 +50,8 @@ public function getCreateTimeAttribute() {
 4: 运行 php artisan vendor:publish --provider="Yxx\Kindeditor\EditorProvider"
 5: php artisan storage:link 建立软连接
 ```
+
+## 上传图片注意，需要建立软链接
+```
+php artisan storage:link
+```
